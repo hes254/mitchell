@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhobi 💖</title>
+
+<style>
+/* --- Global Styles --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #fbc2eb, #a6c1ee, #84fab0, #ff9a9e);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.nav-links {
+    display: flex;
+}
+
+.nav-links a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 4px;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(255,255,255,0.95);
+        flex-direction: column;
+        width: 200px;
+        border-radius: 15px;
+        display: none;
+    }
+    .nav-links a {
+        color: #ff3e6c;
+        padding: 15px;
+    }
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* Sections */
+section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+/* HERO */
+.hero {
+    margin-top: 120px;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.3em;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Hero images */
+.hero-images {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.hero-images img {
+    width: 250px;
+    max-width: 45%;
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.hero-images img:hover {
+    transform: scale(1.05);
+}
+
+/* Story cards */
+.card {
+    background: rgba(255,255,255,0.9);
+    margin: 20px auto;
+    padding: 25px;
+    max-width: 650px;
+    border-radius: 20px;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Like grid */
+.like-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.like-box {
+    padding: 25px;
+    border-radius: 20px;
+    color: white;
+    line-height: 1.5;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s, opacity 0.8s;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.like-box:hover {
+    transform: translateY(-8px) scale(1.05);
+}
+
+.like-box.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Box colors */
+.box1 { background: linear-gradient(45deg, #ff6f91, #ff3e6c); }
+.box2 { background: linear-gradient(45deg, #a18cd1, #6dd5ed); }
+.box3 { background: linear-gradient(45deg, #fbc2eb, #a6c1ee); }
+.box4 { background: linear-gradient(45deg, #ff9a9e, #fad0c4); }
+.box5 { background: linear-gradient(45deg, #84fab0, #8fd3f4); }
+.box6 { background: linear-gradient(45deg, #fccb90, #d57eeb); }
+
+/* Button */
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff3e6c;
+    color: white;
+    cursor: pointer;
+}
+
+/* Message */
+#finalMessage {
+    display: none;
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: #ff3e6c;
+    font-weight: bold;
+}
+
+/* Photos Section */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    max-width: 900px;
+    margin: auto;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.photo-gallery.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.photo-gallery img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.photo-gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background: rgba(255,255,255,0.3);
+    color: white;
+    padding: 30px;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">💖 Rhobi</div>
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#story">Our Story</a>
+        <a href="#about">Why I Love You</a>
+        <a href="#photos">Photos</a>
+        <a href="#message">Message</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div><div></div><div></div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <h1>Hi Rhobi 💕</h1>
+    <p>This site is just for you — to tell you how much I love you and cherish every moment we've shared together.  
+    From Instagram chats to our first date, every memory with you is special ❤️.</p>
+
+    <!-- Hero images -->
+    <div class="hero-images">
+        <img src="aeb4905f-0130-4235-bfb3-2ffef3685dc6.jpeg" alt="Rhobi Photo 1">
+        <img src="4ed9fab8-fb9e-46b9-80b7-19eaf531b501.jpeg" alt="Rhobi Photo 2">
+    </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+    <h2>📖 Our Story</h2>
+    <div class="card">We first connected on Instagram — you knew me before I knew you 😄. Around mid-January this year, we started talking, and I couldn’t stop thinking about our chats.</div>
+    <div class="card">You gave me your contact, and we talked even more. After finishing my semester and coming back home, I realized just how much I wanted to be with you.</div>
+    <div class="card">Eventually… we started dating. Every day since then has been amazing, and I can’t wait for more adventures with you 💖.</div>
+</section>
+
+<!-- WHY I LOVE YOU -->
+<section id="about">
+    <h2>💖 Why I Love You</h2>
+    <div class="like-grid">
+        <div class="like-box box1">😊 Your smile — lights up every conversation.</div>
+        <div class="like-box box2">💬 Talking to you — effortless, fun, and always memorable.</div>
+        <div class="like-box box3">🌟 Your kindness — how you care about people is inspiring.</div>
+        <div class="like-box box4">😂 Our laughs — every moment with you is priceless.</div>
+        <div class="like-box box5">❤️ How you make me feel — loved, happy, and calm.</div>
+        <div class="like-box box6">✨ You as a whole — perfect, unique, and my favorite person.</div>
+    </div>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos">
+    <h2>📸 Memories Together</h2>
+    <div class="photo-gallery">
+        <img src="2b711608-d9af-4f8c-a1df-b223cb1f8494.jpeg" alt="Our special memory">
+    </div>
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+    <h2>💌 Secret Message</h2>
+    <p>Click to see my special message 💖</p>
+    <button onclick="showMessage()">Click 💖</button>
+    <div id="finalMessage">
+        Mitchell Cherop (Rhobi)… ❤️ <br><br>
+        I love you endlessly. You are my heart, my joy, and my forever.  
+        <br><br>— Hesbon Mutisya 💖
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    Made with all my love for you, Rhobi 💕 — Hesbon Mutisya
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+function showMessage() {
+    document.getElementById("finalMessage").style.display = "block";
+    // Confetti effect
+    confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+    });
+}
+
+function toggleMenu() {
+    var menu = document.getElementById("navLinks");
+    if (menu.style.display === "flex") menu.style.display = "none";
+    else menu.style.display = "flex";
+}
+
+// Scroll animations
+function revealElements() {
+    document.querySelectorAll('.card, .like-box, .photo-gallery, .hero-images img').forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        if(top < windowHeight - 100) el.classList.add('show');
+    });
+}
+
+window.addEventListener('scroll', revealElements);
+window.addEventListener('load', revealElements);
+</script>
+
+</body>
+</html>
